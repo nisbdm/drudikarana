@@ -14,6 +14,7 @@
             --primary: #1a237e;
             --accent: #1a73e8;
             --teal: #0f766e;
+            --save: #15803d;
             --bg: #eef2f5;
         }
         * {
@@ -81,30 +82,22 @@
             background-color: var(--accent);
             color: white;
             border: none;
-            padding: 9px 16px;
+            padding: 9px 14px;
             font-size: 14px;
             font-weight: 700;
             border-radius: 7px;
             cursor: pointer;
             font-family: 'Baloo Tamma 2', sans-serif;
             flex: 1 1 auto;
-            min-width: 140px;
+            min-width: 120px;
         }
-        .btn:hover {
-            background-color: #1557b0;
-        }
-        .btn-print {
-            background-color: var(--teal);
-        }
-        .btn-print:hover {
-            background-color: #115e59;
-        }
-        .btn-secondary {
-            background-color: #475569;
-        }
-        .btn-secondary:hover {
-            background-color: #334155;
-        }
+        .btn:hover { background-color: #1557b0; }
+        .btn-save { background-color: var(--save); }
+        .btn-save:hover { background-color: #166534; }
+        .btn-print { background-color: var(--teal); }
+        .btn-print:hover { background-color: #115e59; }
+        .btn-secondary { background-color: #475569; }
+        .btn-secondary:hover { background-color: #334155; }
         .status {
             font-size: 13px;
             color: #475569;
@@ -134,6 +127,13 @@
             border-bottom: 2.5px solid var(--primary);
             padding-bottom: 12px;
             margin-bottom: 20px;
+        }
+        .state-logo {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 6px;
         }
         .dept-name {
             font-size: 16px;
@@ -200,40 +200,22 @@
         }
 
         @media (max-width: 640px) {
-            body {
-                padding: 10px;
-            }
-            .control-grid {
-                grid-template-columns: 1fr;
-            }
-            .controls {
-                padding: 12px;
-            }
+            body { padding: 10px; }
+            .control-grid { grid-template-columns: 1fr; }
+            .controls { padding: 12px; }
         }
 
         @media print {
-            body {
-                background: none;
-                padding: 0;
-            }
-            .controls {
-                display: none;
-            }
-            .preview-wrapper {
-                overflow: visible;
-                max-width: 100%;
-                padding-bottom: 0;
-            }
+            body { background: none; padding: 0; }
+            .controls { display: none; }
+            .preview-wrapper { overflow: visible; max-width: 100%; padding-bottom: 0; }
             .certificate-container {
                 box-shadow: none;
                 width: 100%;
                 min-width: 0;
                 border: none;
             }
-            .editable {
-                border-bottom: 1px solid transparent;
-                color: #000;
-            }
+            .editable { border-bottom: 1px solid transparent; color: #000; }
         }
     </style>
 </head>
@@ -266,19 +248,27 @@
                         <option value="">-- ಮೊದಲು Google Sheet ಲೋಡ್ ಮಾಡಿ --</option>
                     </select>
                     <button class="btn btn-secondary" type="button" onclick="clearSearch()">Clear</button>
+                    <button class="btn btn-save" type="button" onclick="saveData()">💾 Save Data</button>
+                    <button class="btn btn-secondary" type="button" onclick="exportBackup()">⬇ JSON</button>
                     <button class="btn btn-print" type="button" onclick="window.print()">🖨️ ಪ್ರಿಂಟ್ / PDF</button>
                 </div>
             </div>
         </div>
-        <div class="status" id="statusText">ಸೂಚನೆ: ಮೊಬೈಲ್‌ನಲ್ಲಿ ಪತ್ರವನ್ನು ಪೂರ್ಣವಾಗಿ ನೋಡಲು ಅಡ್ಡಲಾಗಿ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ. ಯಾವುದೇ ನೀಲಿ ಪಠ್ಯದ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ ನೇರವಾಗಿ ತಿದ್ದುಪಡಿ ಮಾಡಬಹುದು.</div>
+        <div class="status" id="statusText">ಸೂಚನೆ: Save Data ಒತ್ತಿದರೆ CSV ಲಿಂಕ್, ಶಾಲೆಯ ಹೆಸರು, ವಿದ್ಯಾರ್ಥಿ ಪಟ್ಟಿ ಮತ್ತು ತಿದ್ದುಪಡಿಗಳು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.</div>
     </div>
 
     <div class="preview-wrapper">
         <div class="certificate-container">
             <div class="header">
-                <div class="dept-name" contenteditable="true">ಕರ್ನಾಟಕ ಸರ್ಕಾರ - ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ</div>
+                <img
+                    class="state-logo"
+                    src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Seal_of_Karnataka.svg"
+                    alt="ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಲಾಂಛನ"
+                    crossorigin="anonymous"
+                >
+                <div class="dept-name" id="deptName" contenteditable="true">ಕರ್ನಾಟಕ ಸರ್ಕಾರ - ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ</div>
                 <div class="school-name" id="schoolNameDisplay" contenteditable="true" oninput="syncSchoolInput(this.textContent)">ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ</div>
-                <div class="school-address" contenteditable="true">ತಾಲ್ಲೂಕು: ಬಾದಾಮಿ | ಜಿಲ್ಲೆ: ಬಾಗಲಕೋಟೆ | ಡೈಸ್ ಕೋಡ್: _______________</div>
+                <div class="school-address" id="schoolAddress" contenteditable="true">ತಾಲ್ಲೂಕು: ಬಾದಾಮಿ | ಜಿಲ್ಲೆ: ಬಾಗಲಕೋಟೆ | ಡೈಸ್ ಕೋಡ್: _______________</div>
             </div>
 
             <div class="meta-row">
@@ -286,7 +276,7 @@
                 <div>ದಿನಾಂಕ: <span class="editable" id="certDate" contenteditable="true">18/12/2026</span></div>
             </div>
 
-            <div class="title" contenteditable="true">ವ್ಯಾಸಂಗ ದೃಢೀಕರಣ ಪತ್ರ</div>
+            <div class="title" id="certTitle" contenteditable="true">ವ್ಯಾಸಂಗ ದೃಢೀಕರಣ ಪತ್ರ</div>
 
             <div class="content">
                 ಈ ಮೂಲಕ ದೃಢೀಕರಿಸುವುದೇನೆಂದರೆ, <span id="genderPrefix" class="editable" contenteditable="true">ಕುಮಾರ/ಕುಮಾರಿ</span> 
@@ -300,24 +290,31 @@
                 ಮತ್ತು ಜಾತಿ/ಉಪಜಾತಿ 
                 <span class="editable" id="studentCaste" contenteditable="true">________________</span> ಆಗಿರುತ್ತದೆ.
                 <br><br>
-                ಇವರ ನಡತೆ ಮತ್ತು ಚಾರಿತ್ರ್ಯವು <span class="editable" contenteditable="true">ಉತ್ತಮವಾಗಿದೆ</span> ಎಂದು ಈ ಮೂಲಕ ದೃಢೀಕರಿಸಲಾಗಿದೆ.
+                ಇವರ ನಡತೆ ಮತ್ತು ಚಾರಿತ್ರ್ಯವು <span class="editable" id="studentConduct" contenteditable="true">ಉತ್ತಮವಾಗಿದೆ</span> ಎಂದು ಈ ಮೂಲಕ ದೃಢೀಕರಿಸಲಾಗಿದೆ.
             </div>
 
             <div class="footer">
                 <div class="sign-box">
                     <br><br>
-                    ಸ್ಥಳ: <span class="editable" contenteditable="true">ಕರ್ಲಕೊಪ್ಪ</span>
+                    ಸ್ಥಳ: <span class="editable" id="certPlace" contenteditable="true">ಕರ್ಲಕೊಪ್ಪ</span>
                 </div>
                 <div class="sign-box">
                     <br><br>
-                    <span contenteditable="true">ಮುಖ್ಯೋಪಾಧ್ಯಾಯರ ಸಹಿ ಮತ್ತು ಮೊಹರು</span>
+                    <span id="certSign" contenteditable="true">ಮುಖ್ಯೋಪಾಧ್ಯಾಯರ ಸಹಿ ಮತ್ತು ಮೊಹರು</span>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
+        const STORAGE_KEY = 'ghps_karlakoppa_cert_data_v1';
         let students = [];
+
+        const editableIds = [
+            'deptName', 'schoolNameDisplay', 'schoolAddress', 'certNo', 'certDate',
+            'certTitle', 'genderPrefix', 'studentName', 'parentName', 'academicYear',
+            'studentClass', 'studentDob', 'studentCaste', 'studentConduct', 'certPlace', 'certSign'
+        ];
 
         function syncSchoolName(value) {
             document.getElementById('schoolNameDisplay').textContent = value || 'ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ';
@@ -326,6 +323,78 @@
         function syncSchoolInput(value) {
             const input = document.getElementById('schoolNameInput');
             if (input.value !== value) input.value = value;
+        }
+
+        function collectState() {
+            const fields = {};
+            editableIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) fields[id] = el.textContent;
+            });
+            return {
+                sheetUrl: document.getElementById('sheetUrl').value.trim(),
+                schoolName: document.getElementById('schoolNameInput').value.trim(),
+                selectedIndex: document.getElementById('studentSelect').value,
+                students,
+                fields,
+                savedAt: new Date().toISOString()
+            };
+        }
+
+        function saveData() {
+            try {
+                const state = collectState();
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                document.getElementById('statusText').textContent =
+                    `ಡೇಟಾ ಸೇವ್ ಆಗಿದೆ (${new Date().toLocaleTimeString('kn-IN')}) — ಶಾಲೆ, ಲಿಂಕ್, ವಿದ್ಯಾರ್ಥಿ ಪಟ್ಟಿ ಮತ್ತು ತಿದ್ದುಪಡಿಗಳು ಉಳಿದಿವೆ.`;
+            } catch (err) {
+                document.getElementById('statusText').textContent = 'ದೋಷ: ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಡೇಟಾ ಸೇವ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.';
+            }
+        }
+
+        function exportBackup() {
+            const state = collectState();
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'karlakoppa-certificate-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function restoreSavedData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const state = JSON.parse(raw);
+
+                if (state.sheetUrl) document.getElementById('sheetUrl').value = state.sheetUrl;
+                if (state.schoolName) {
+                    document.getElementById('schoolNameInput').value = state.schoolName;
+                    syncSchoolName(state.schoolName);
+                }
+                if (Array.isArray(state.students) && state.students.length) {
+                    students = state.students;
+                    renderStudentOptions(students);
+                    if (state.selectedIndex !== undefined && state.selectedIndex !== '') {
+                        document.getElementById('studentSelect').value = state.selectedIndex;
+                    }
+                }
+                if (state.fields) {
+                    Object.entries(state.fields).forEach(([id, val]) => {
+                        const el = document.getElementById(id);
+                        if (el && typeof val === 'string') el.textContent = val;
+                    });
+                    if (state.fields.schoolNameDisplay) {
+                        document.getElementById('schoolNameInput').value = state.fields.schoolNameDisplay;
+                    }
+                }
+                document.getElementById('statusText').textContent =
+                    `ಹಿಂದಿನ ಸೇವ್ ಮಾಡಿದ ಡೇಟಾ ಲೋಡ್ ಆಗಿದೆ (${students.length} ವಿದ್ಯಾರ್ಥಿಗಳು).`;
+            } catch (err) {
+                // Ignore malformed storage entries
+            }
         }
 
         function parseCSV(text) {
@@ -394,7 +463,8 @@
                 }).filter(s => s['student name']);
 
                 renderStudentOptions(students);
-                status.textContent = `${students.length} ವಿದ್ಯಾರ್ಥಿಗಳ ಡೇಟಾ ಯಶಸ್ವಿಯಾಗಿ ಲೋಡ್ ಆಗಿದೆ.`;
+                saveData();
+                status.textContent = `${students.length} ವಿದ್ಯಾರ್ಥಿಗಳ ಡೇಟಾ ಲೋಡ್ ಆಗಿ ಸೇವ್ ಆಗಿದೆ.`;
             } catch (err) {
                 status.textContent = 'ದೋಷ: CSV ಲಿಂಕ್ ಸರಿಯಾಗಿದೆಯೇ ಮತ್ತು "Publish to web" ಮಾಡಲಾಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.';
             }
@@ -460,6 +530,8 @@
                 document.getElementById('genderPrefix').textContent = 'ಕುಮಾರ/ಕುಮಾರಿ';
             }
         }
+
+        restoreSavedData();
     </script>
 </body>
 </html>
