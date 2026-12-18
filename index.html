@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ಶಾಲಾ ದೃಢೀಕರಣ ಪತ್ರ - ಕರ್ಲಕೊಪ್ಪ</title>
+    <style>
+        body {
+            font-family: 'Nirmala UI', 'Noto Sans Kannada', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .controls {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .btn {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn:hover {
+            background-color: #1557b0;
+        }
+        .certificate-container {
+            width: 210mm;
+            min-height: 148mm;
+            background: white;
+            padding: 35px 45px;
+            box-sizing: border-box;
+            border: 8px double #1a237e;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #1a237e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        .dept-name {
+            font-size: 15px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        .school-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a237e;
+            margin: 6px 0;
+        }
+        .school-address {
+            font-size: 14px;
+            color: #444;
+        }
+        .title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: underline;
+            margin: 25px 0;
+            color: #000;
+        }
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+        .content {
+            font-size: 17px;
+            line-height: 2.2;
+            text-align: justify;
+            color: #111;
+        }
+        .editable {
+            border-bottom: 1px dotted #555;
+            padding: 0 5px;
+            font-weight: bold;
+            outline: none;
+            display: inline-block;
+            min-width: 60px;
+        }
+        .editable:focus {
+            background-color: #fff8e1;
+            border-bottom: 1px solid #1a73e8;
+        }
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 70px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .sign-box {
+            text-align: center;
+        }
+        .note {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #666;
+        }
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .controls, .note {
+                display: none;
+            }
+            .certificate-container {
+                box-shadow: none;
+                width: 100%;
+                border: 6px double #000;
+            }
+            .editable {
+                border-bottom: 1px solid transparent;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <button class="btn" onclick="window.print()">🖨️ ಪ್ರಿಂಟ್ / PDF ಸೇವ್ ಮಾಡಿ</button>
+        <div class="note">ಸೂಚನೆ: ಯಾವುದೇ ಪಠ್ಯದ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ ನೇರವಾಗಿ ತಿದ್ದುಪಡಿ (Edit) ಮಾಡಬಹುದು.</div>
+    </div>
+
+    <div class="certificate-container">
+        <div class="header">
+            <div class="dept-name" contenteditable="true">ಕರ್ನಾಟಕ ಸರ್ಕಾರ - ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ</div>
+            <div class="school-name" contenteditable="true">ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ</div>
+            <div class="school-address" contenteditable="true">ತಾಲ್ಲೂಕು: ಖಾನಾಪುರ | ಜಿಲ್ಲೆ: ಬೆಳಗಾವಿ | ಡೈಸ್ ಕೋಡ್: _______________</div>
+        </div>
+
+        <div class="meta-row">
+            <div>ದಾಖಲಾತಿ ಸಂಖ್ಯೆ: <span class="editable" contenteditable="true">____ / 2026-27</span></div>
+            <div>ದಿನಾಂಕ: <span class="editable" contenteditable="true">18/12/2026</span></div>
+        </div>
+
+        <div class="title" contenteditable="true">ವ್ಯಾಸಂಗ ದೃಢೀಕರಣ ಪತ್ರ</div>
+
+        <div class="content">
+            ಈ ಮೂಲಕ ದೃಢೀಕರಿಸುವುದೇನೆಂದರೆ, ಕುಮಾರ/ಕುಮಾರಿ 
+            <span class="editable" contenteditable="true">ವಿದ್ಯಾರ್ಥಿಯ ಪೂರ್ಣ ಹೆಸರು</span> 
+            ತಂದೆ/ತಾಯಿ 
+            <span class="editable" contenteditable="true">ತಂದೆಯ/ತಾಯಿಯ ಹೆಸರು</span> 
+            ಇವರು ನಮ್ಮ ಶಾಲೆಯಲ್ಲಿ <span class="editable" contenteditable="true">2026-27</span>ನೇ ಶೈಕ್ಷಣಿಕ ಸಾಲಿನಲ್ಲಿ 
+            <span class="editable" contenteditable="true">_____</span>ನೇ ತರಗತಿಯಲ್ಲಿ ವ್ಯಾಸಂಗ ಮಾಡುತ್ತಿದ್ದಾರೆ. 
+            ಶಾಲಾ ದಾಖಲಾತಿ ಪುಸ್ತಕದ ಪ್ರಕಾರ ಇವರ ಜನ್ಮ ದಿನಾಂಕ 
+            <span class="editable" contenteditable="true">DD/MM/YYYY</span> 
+            ಮತ್ತು ಜಾತಿ/ಉಪಜಾತಿ 
+            <span class="editable" contenteditable="true">________________</span> ಆಗಿರುತ್ತದೆ.
+            <br><br>
+            ಇವರ ನಡತೆ ಮತ್ತು ಚಾರಿತ್ರ್ಯವು <span class="editable" contenteditable="true">ಉತ್ತಮವಾಗಿದೆ</span> ಎಂದು ಈ ಮೂಲಕ ದೃಢೀಕರಿಸಲಾಗಿದೆ.
+        </div>
+
+        <div class="footer">
+            <div class="sign-box">
+                <br><br>
+                ಸ್ಥಳ: <span class="editable" contenteditable="true">ಕರ್ಲಕೊಪ್ಪ</span>
+            </div>
+            <div class="sign-box">
+                <br><br>
+                <span contenteditable="true">ಮುಖ್ಯೋಪಾಧ್ಯಾಯರ ಸಹಿ ಮತ್ತು ಮೊಹರು</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
