@@ -4,10 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ಶಾಲಾ ದೃಢೀಕರಣ ಪತ್ರ - ಕರ್ಲಕೊಪ್ಪ</title>
+    <!-- Baloo Tamma 2 Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
     <style>
         body {
-            font-family: 'Nirmala UI', 'Noto Sans Kannada', sans-serif;
-            background-color: #f0f2f5;
+            font-family: 'Baloo Tamma 2', sans-serif;
+            background-color: #eef2f5;
             margin: 0;
             padding: 20px;
             display: flex;
@@ -15,108 +20,153 @@
             align-items: center;
         }
         .controls {
+            width: 210mm;
+            max-width: 100%;
+            background: #ffffff;
+            padding: 16px 20px;
             margin-bottom: 20px;
-            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            box-sizing: border-box;
+        }
+        .control-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .control-row:last-child {
+            margin-bottom: 0;
+        }
+        label {
+            font-weight: 700;
+            font-size: 14px;
+            color: #1a237e;
+        }
+        input[type="text"], select {
+            flex: 1;
+            min-width: 200px;
+            padding: 8px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: 'Baloo Tamma 2', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+        input[type="text"]:focus, select:focus {
+            border-color: #1a73e8;
         }
         .btn {
             background-color: #1a73e8;
             color: white;
             border: none;
-            padding: 10px 20px;
-            font-size: 16px;
-            border-radius: 5px;
+            padding: 8px 18px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
             cursor: pointer;
-            font-family: inherit;
+            font-family: 'Baloo Tamma 2', sans-serif;
+            white-space: nowrap;
         }
         .btn:hover {
             background-color: #1557b0;
         }
+        .btn-print {
+            background-color: #0f766e;
+        }
+        .btn-print:hover {
+            background-color: #115e59;
+        }
+        .status {
+            font-size: 13px;
+            color: #475569;
+        }
         .certificate-container {
             width: 210mm;
             min-height: 148mm;
-            background: white;
+            background: #ffffff;
             padding: 35px 45px;
             box-sizing: border-box;
             border: 8px double #1a237e;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
             position: relative;
         }
         .header {
             text-align: center;
-            border-bottom: 2px solid #1a237e;
+            border-bottom: 2.5px solid #1a237e;
             padding-bottom: 12px;
             margin-bottom: 20px;
         }
         .dept-name {
-            font-size: 15px;
-            font-weight: bold;
+            font-size: 16px;
+            font-weight: 600;
             color: #333;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
         .school-name {
-            font-size: 24px;
-            font-weight: bold;
+            font-size: 28px;
+            font-weight: 800;
             color: #1a237e;
-            margin: 6px 0;
+            margin: 4px 0;
+            line-height: 1.3;
         }
         .school-address {
-            font-size: 14px;
+            font-size: 15px;
+            font-weight: 500;
             color: #444;
         }
         .title {
             text-align: center;
-            font-size: 22px;
-            font-weight: bold;
+            font-size: 24px;
+            font-weight: 700;
             text-decoration: underline;
-            margin: 25px 0;
+            margin: 22px 0;
             color: #000;
         }
         .meta-row {
             display: flex;
             justify-content: space-between;
-            font-size: 15px;
-            font-weight: bold;
-            margin-bottom: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 22px;
         }
         .content {
-            font-size: 17px;
-            line-height: 2.2;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 2.1;
             text-align: justify;
             color: #111;
         }
         .editable {
-            border-bottom: 1px dotted #555;
-            padding: 0 5px;
-            font-weight: bold;
+            border-bottom: 1.5px dotted #555;
+            padding: 0 6px;
+            font-weight: 700;
             outline: none;
             display: inline-block;
             min-width: 60px;
+            color: #0d47a1;
         }
         .editable:focus {
             background-color: #fff8e1;
-            border-bottom: 1px solid #1a73e8;
+            border-bottom: 1.5px solid #1a73e8;
         }
         .footer {
             display: flex;
             justify-content: space-between;
-            margin-top: 70px;
-            font-size: 16px;
-            font-weight: bold;
+            margin-top: 65px;
+            font-size: 17px;
+            font-weight: 700;
         }
         .sign-box {
             text-align: center;
-        }
-        .note {
-            margin-top: 10px;
-            font-size: 13px;
-            color: #666;
         }
         @media print {
             body {
                 background: none;
                 padding: 0;
             }
-            .controls, .note {
+            .controls {
                 display: none;
             }
             .certificate-container {
@@ -126,6 +176,7 @@
             }
             .editable {
                 border-bottom: 1px solid transparent;
+                color: #000;
             }
         }
     </style>
@@ -133,35 +184,46 @@
 <body>
 
     <div class="controls">
-        <button class="btn" onclick="window.print()">🖨️ ಪ್ರಿಂಟ್ / PDF ಸೇವ್ ಮಾಡಿ</button>
-        <div class="note">ಸೂಚನೆ: ಯಾವುದೇ ಪಠ್ಯದ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ ನೇರವಾಗಿ ತಿದ್ದುಪಡಿ (Edit) ಮಾಡಬಹುದು.</div>
+        <div class="control-row">
+            <label for="sheetUrl">Google Sheet CSV Link:</label>
+            <input type="text" id="sheetUrl" placeholder="Paste published CSV URL here...">
+            <button class="btn" onclick="loadFromSheet()">ಡೇಟಾ ತೆಗೆದುಕೊಳ್ಳಿ</button>
+        </div>
+        <div class="control-row">
+            <label for="studentSelect">ವಿದ್ಯಾರ್ಥಿಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ:</label>
+            <select id="studentSelect" onchange="fillCertificate()">
+                <option value="">-- ಮೊದಲು Google Sheet ಲೋಡ್ ಮಾಡಿ --</option>
+            </select>
+            <button class="btn btn-print" onclick="window.print()">🖨️ ಪ್ರಿಂಟ್ / PDF</button>
+        </div>
+        <div class="status" id="statusText">ಸೂಚನೆ: Google Sheet ನಿಂದ ವಿದ್ಯಾರ್ಥಿಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿದ ನಂತರವೂ, ನೀವು ನೀಲಿ ಬಣ್ಣದ ಯಾವುದೇ ಪಠ್ಯದ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ ನೇರವಾಗಿ ತಿದ್ದುಪಡಿ (Edit) ಮಾಡಬಹುದು.</div>
     </div>
 
     <div class="certificate-container">
         <div class="header">
             <div class="dept-name" contenteditable="true">ಕರ್ನಾಟಕ ಸರ್ಕಾರ - ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ</div>
-            <div class="school-name" contenteditable="true">ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ</div>
-            <div class="school-address" contenteditable="true">ತಾಲ್ಲೂಕು: ಖಾನಾಪುರ | ಜಿಲ್ಲೆ: ಬೆಳಗಾವಿ | ಡೈಸ್ ಕೋಡ್: _______________</div>
+            <div class="school-name" contenteditable="true">ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ</div>
+            <div class="school-address" contenteditable="true">ತಾಲ್ಲೂಕು: ಬಾದಾಮಿ | ಜಿಲ್ಲೆ: ಬಾಗಲಕೋಟೆ | ಡೈಸ್ ಕೋಡ್: _______________</div>
         </div>
 
         <div class="meta-row">
-            <div>ದಾಖಲಾತಿ ಸಂಖ್ಯೆ: <span class="editable" contenteditable="true">____ / 2026-27</span></div>
-            <div>ದಿನಾಂಕ: <span class="editable" contenteditable="true">18/12/2026</span></div>
+            <div>ದಾಖಲಾತಿ ಸಂಖ್ಯೆ: <span class="editable" id="certNo" contenteditable="true">____ / 2026-27</span></div>
+            <div>ದಿನಾಂಕ: <span class="editable" id="certDate" contenteditable="true">18/12/2026</span></div>
         </div>
 
         <div class="title" contenteditable="true">ವ್ಯಾಸಂಗ ದೃಢೀಕರಣ ಪತ್ರ</div>
 
         <div class="content">
-            ಈ ಮೂಲಕ ದೃಢೀಕರಿಸುವುದೇನೆಂದರೆ, ಕುಮಾರ/ಕುಮಾರಿ 
-            <span class="editable" contenteditable="true">ವಿದ್ಯಾರ್ಥಿಯ ಪೂರ್ಣ ಹೆಸರು</span> 
+            ಈ ಮೂಲಕ ದೃಢೀಕರಿಸುವುದೇನೆಂದರೆ, <span id="genderPrefix" class="editable" contenteditable="true">ಕುಮಾರ/ಕುಮಾರಿ</span> 
+            <span class="editable" id="studentName" contenteditable="true">ವಿದ್ಯಾರ್ಥಿಯ ಪೂರ್ಣ ಹೆಸರು</span> 
             ತಂದೆ/ತಾಯಿ 
-            <span class="editable" contenteditable="true">ತಂದೆಯ/ತಾಯಿಯ ಹೆಸರು</span> 
-            ಇವರು ನಮ್ಮ ಶಾಲೆಯಲ್ಲಿ <span class="editable" contenteditable="true">2026-27</span>ನೇ ಶೈಕ್ಷಣಿಕ ಸಾಲಿನಲ್ಲಿ 
-            <span class="editable" contenteditable="true">_____</span>ನೇ ತರಗತಿಯಲ್ಲಿ ವ್ಯಾಸಂಗ ಮಾಡುತ್ತಿದ್ದಾರೆ. 
+            <span class="editable" id="parentName" contenteditable="true">ತಂದೆಯ/ತಾಯಿಯ ಹೆಸರು</span> 
+            ಇವರು ನಮ್ಮ ಶಾಲೆಯಲ್ಲಿ <span class="editable" id="academicYear" contenteditable="true">2026-27</span>ನೇ ಶೈಕ್ಷಣಿಕ ಸಾಲಿನಲ್ಲಿ 
+            <span class="editable" id="studentClass" contenteditable="true">_____</span>ನೇ ತರಗತಿಯಲ್ಲಿ ವ್ಯಾಸಂಗ ಮಾಡುತ್ತಿದ್ದಾರೆ. 
             ಶಾಲಾ ದಾಖಲಾತಿ ಪುಸ್ತಕದ ಪ್ರಕಾರ ಇವರ ಜನ್ಮ ದಿನಾಂಕ 
-            <span class="editable" contenteditable="true">DD/MM/YYYY</span> 
+            <span class="editable" id="studentDob" contenteditable="true">DD/MM/YYYY</span> 
             ಮತ್ತು ಜಾತಿ/ಉಪಜಾತಿ 
-            <span class="editable" contenteditable="true">________________</span> ಆಗಿರುತ್ತದೆ.
+            <span class="editable" id="studentCaste" contenteditable="true">________________</span> ಆಗಿರುತ್ತದೆ.
             <br><br>
             ಇವರ ನಡತೆ ಮತ್ತು ಚಾರಿತ್ರ್ಯವು <span class="editable" contenteditable="true">ಉತ್ತಮವಾಗಿದೆ</span> ಎಂದು ಈ ಮೂಲಕ ದೃಢೀಕರಿಸಲಾಗಿದೆ.
         </div>
@@ -178,5 +240,113 @@
         </div>
     </div>
 
+    <script>
+        let students = [];
+
+        function parseCSV(text) {
+            const rows = [];
+            let current = '';
+            let inQuotes = false;
+            let row = [];
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const next = text[i + 1];
+
+                if (char === '"' && inQuotes && next === '"') {
+                    current += '"';
+                    i++;
+                } else if (char === '"') {
+                    inQuotes = !inQuotes;
+                } else if (char === ',' && !inQuotes) {
+                    row.push(current.trim());
+                    current = '';
+                } else if ((char === '\n' || char === '\r') && !inQuotes) {
+                    if (current !== '' || row.length > 0) {
+                        row.push(current.trim());
+                        rows.push(row);
+                        row = [];
+                        current = '';
+                    }
+                    if (char === '\r' && next === '\n') i++;
+                } else {
+                    current += char;
+                }
+            }
+            if (current !== '' || row.length > 0) {
+                row.push(current.trim());
+                rows.push(row);
+            }
+            return rows;
+        }
+
+        async function loadFromSheet() {
+            const url = document.getElementById('sheetUrl').value.trim();
+            const status = document.getElementById('statusText');
+            const select = document.getElementById('studentSelect');
+
+            if (!url) {
+                status.textContent = 'ದಯವಿಟ್ಟು Google Sheet ನ Published CSV ಲಿಂಕ್ ಅನ್ನು ಪೇಸ್ಟ್ ಮಾಡಿ.';
+                return;
+            }
+
+            status.textContent = 'ಡೇಟಾ ಲೋಡ್ ಆಗುತ್ತಿದೆ...';
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('Sheet ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ');
+                const csvText = await res.text();
+                const rows = parseCSV(csvText);
+
+                if (rows.length < 2) {
+                    status.textContent = 'ಶೀಟ್‌ನಲ್ಲಿ ವಿದ್ಯಾರ್ಥಿಗಳ ಡೇಟಾ ಕಂಡುಬಂದಿಲ್ಲ.';
+                    return;
+                }
+
+                const headers = rows[0].map(h => h.toLowerCase());
+                students = rows.slice(1).map(r => {
+                    const obj = {};
+                    headers.forEach((h, idx) => obj[h] = r[idx] || '');
+                    return obj;
+                }).filter(s => s['student name']);
+
+                select.innerHTML = '<option value="">-- ವಿದ್ಯಾರ್ಥಿಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ --</option>';
+                students.forEach((s, index) => {
+                    const opt = document.createElement('option');
+                    opt.value = index;
+                    opt.textContent = `${s['student name']} (${s['class'] || 'Class'})`;
+                    select.appendChild(opt);
+                });
+
+                status.textContent = `${students.length} ವಿದ್ಯಾರ್ಥಿಗಳ ಡೇಟಾ ಯಶಸ್ವಿಯಾಗಿ ಲೋಡ್ ಆಗಿದೆ.`;
+            } catch (err) {
+                status.textContent = 'ದೋಷ: CSV ಲಿಂಕ್ ಸರಿಯಾಗಿದೆಯೇ ಮತ್ತು "Publish to web" ಮಾಡಲಾಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.';
+            }
+        }
+
+        function fillCertificate() {
+            const idx = document.getElementById('studentSelect').value;
+            if (idx === '') return;
+
+            const s = students[idx];
+            document.getElementById('studentName').textContent = s['student name'] || '';
+            
+            const father = s['father name'] || '';
+            const mother = s['mother name'] || '';
+            document.getElementById('parentName').textContent = father && mother ? `${father} / ${mother}` : (father || mother);
+            
+            document.getElementById('studentClass').textContent = s['class'] || '';
+            document.getElementById('studentDob').textContent = s['date of birth'] || '';
+            if (s['date']) document.getElementById('certDate').textContent = s['date'];
+
+            const gender = (s['gender'] || '').toLowerCase();
+            if (gender.startsWith('f') || gender.includes('girl') || gender.includes('ಹೆಣ್ಣು')) {
+                document.getElementById('genderPrefix').textContent = 'ಕುಮಾರಿ';
+            } else if (gender.startsWith('m') || gender.includes('boy') || gender.includes('ಗಂಡು')) {
+                document.getElementById('genderPrefix').textContent = 'ಕುಮಾರ';
+            } else {
+                document.getElementById('genderPrefix').textContent = 'ಕುಮಾರ/ಕುಮಾರಿ';
+            }
+        }
+    </script>
 </body>
 </html>
